@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HabitFlow — a calm, local-first habit tracker with streaks, weekly check-ins and daily insights.">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>HabitFlow · Small steps, every day</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb--one" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="HabitFlow home">
+      <span class="brand__mark" aria-hidden="true">✦</span>
+      <span class="brand__name">HabitFlow</span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="/api/export.csv" download>Export CSV</a>
+      <button class="btn btn--primary" id="new-habit-button" type="button">+ New habit</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero__eyebrow" id="today-label">Loading today…</p>
+      <h1 id="hero-title">Build better days,<br><span>one check-in at a time.</span></h1>
+      <p class="hero__lede">Small steps, visible progress. Track your habits, keep your streaks alive, and see how your last 30 days really look.</p>
+    </section>
+
+    <section class="overview" aria-label="Overview statistics">
+      <div class="stat-card">
+        <span class="stat-card__label">Active habits</span>
+        <strong class="stat-card__value" id="stat-active">–</strong>
+        <span class="stat-card__hint" id="stat-active-hint">Loading…</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Done today</span>
+        <strong class="stat-card__value" id="stat-today">–</strong>
+        <span class="stat-card__hint" id="stat-today-hint">Loading…</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Best current streak</span>
+        <strong class="stat-card__value" id="stat-streak">–</strong>
+        <span class="stat-card__hint">days in a row · active habits</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Last 30 days</span>
+        <strong class="stat-card__value" id="stat-total">–</strong>
+        <span class="stat-card__hint" id="stat-total-hint">check-ins</span>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card__head">
+          <div>
+            <h2>Daily check-ins</h2>
+            <p>How many active habits you completed each day.</p>
+          </div>
+          <span class="chart-card__summary" id="chart-summary">–</span>
+        </div>
+        <div class="chart" id="activity-chart" role="img" aria-label="Daily check-ins over the last 30 days"></div>
+        <div class="chart__axis" aria-hidden="true">
+          <span id="chart-start">–</span>
+          <span>Today</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="habits-section" aria-labelledby="habits-title">
+      <div class="section-head">
+        <h2 id="habits-title">Your habits</h2>
+        <label class="switch">
+          <input type="checkbox" id="show-archived">
+          <span>Show archived</span>
+        </label>
+      </div>
+      <div id="habit-grid" class="habit-grid"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-state__icon" aria-hidden="true">🌱</div>
+        <h3 id="empty-title">Nothing here yet</h3>
+        <p id="empty-text">Create your first habit and start a streak today.</p>
+        <button type="button" class="btn btn--primary" id="empty-cta">+ New habit</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>HabitFlow · local-first · your data stays in your own SQLite file.</span>
+    <span><a href="/api/docs">API docs</a> · <a href="/api/export.csv" download>Export CSV</a></span>
+  </footer>
+
+  <dialog id="habit-dialog" class="dialog" aria-labelledby="dialog-title">
+    <form id="habit-form" class="dialog__card" novalidate>
+      <div class="dialog__header">
+        <div>
+          <p class="eyebrow">New ritual</p>
+          <h2 id="dialog-title">Create a habit</h2>
+        </div>
+        <button type="button" class="icon-button" id="dialog-close" aria-label="Close dialog">✕</button>
+      </div>
+
+      <div class="habit-preview" id="habit-preview" aria-hidden="true">
+        <span class="habit-preview__emoji" id="preview-emoji">📚</span>
+        <div>
+          <strong id="preview-name">Your new habit</strong>
+          <span>Small steps, every day.</span>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Name</span>
+        <input id="habit-name" name="name" type="text" maxlength="60" placeholder="e.g. Read 20 pages" autocomplete="off" required>
+      </label>
+      <p id="habit-form-error" class="form-error" role="alert" hidden></p>
+
+      <fieldset class="field">
+        <legend class="field__label">Pick an icon</legend>
+        <div class="emoji-options" id="emoji-options"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field__label">Accent colour</legend>
+        <div class="color-options" id="color-options"></div>
+      </fieldset>
+
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" id="dialog-cancel">Cancel</button>
+        <button type="submit" class="btn btn--primary" id="dialog-submit">Create habit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
